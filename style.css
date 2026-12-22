@@ -1,0 +1,158 @@
+:root{
+  --paper:#F6F5F2; --surface:#FFFFFF; --ink:#1D2326; --muted:#4a5358; --line:#CFD3CF;
+  --clay:#B5835A; --btn:#34493F; --btn-hover:#1D2326; --feat:#34493F;
+  --hdr:rgba(246,245,242,.92); --dark-band:#1D2326;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif;
+  color-scheme:light;
+}
+/* მუქი რეჟიმი: იცვლება მხოლოდ ფერები */
+:root[data-theme="dark"]{
+  --paper:#12171A; --surface:#181F22; --ink:#E9ECE8; --muted:#A3ADAA; --line:#2F383B;
+  --btn:#4B6A5B; --btn-hover:#5E8270; --feat:#22332B;
+  --hdr:rgba(18,23,26,.92); --dark-band:#0A0D0E;
+  color-scheme:dark;
+}
+
+/* ===== 2. საერთო სტილები ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05}
+h2{font-size:clamp(34px,5vw,54px);margin-bottom:16px}
+h3{font-size:28px;margin:14px 0 8px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.subtitle{color:var(--muted);margin-bottom:32px}
+
+/* ღილაკები */
+.btn-contact,.call-btn,.btn-ghost{display:inline-block;padding:11px 22px;border-radius:2px;font-weight:500;font-size:15px;transition:background .3s,color .3s}
+.btn-contact,.call-btn{background:var(--btn);color:#fff}
+.btn-contact:hover{background:var(--btn-hover)}
+.call-btn{background:var(--clay)}
+.call-btn:hover{background:#c99468}
+.btn-ghost{border:1px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* ===== 3. HEADER ===== */
+.header{position:sticky;top:0;z-index:1000;background:var(--hdr);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1180px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:var(--serif);font-size:26px;margin-right:auto}
+.nav-list{list-style:none;display:flex;flex-wrap:wrap;gap:28px}
+.nav-list a{font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+.nav-list a:hover,.nav-list a.active{border-color:var(--clay)}
+.nav-signin{display:none}
+.header-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);border-radius:50%;color:var(--ink);cursor:pointer}
+.icon-btn:hover{border-color:var(--ink)}
+.icon-btn svg{width:20px;height:20px}
+
+/* burger: კომპიუტერზე დამალულია */
+.burger{display:none}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:currentColor;position:relative;transition:transform .2s,background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}
+.burger span::after{top:6px}
+.header.open .burger span{background:transparent}
+.header.open .burger span::before{top:0;transform:rotate(45deg)}
+.header.open .burger span::after{top:0;transform:rotate(-45deg)}
+
+/* ტელეფონზე: burger ჩანს, მენიუ ქვემოთ იხსნება */
+@media(max-width:760px){
+  .has-menu .burger{display:grid}
+  .has-menu .btn-contact{display:none}
+  .has-menu .nav-signin{display:block}
+  .has-menu nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 24px 20px}
+  .has-menu.open nav{display:block}
+  .has-menu .nav-list{flex-direction:column;gap:0}
+  .has-menu .nav-list a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+}
+
+/* ===== 4. ფოტოს ჩარჩო ===== */
+.pic{position:relative;overflow:hidden;background:linear-gradient(135deg,#c9b49a,#7a5b3f)} /* ფერადი ფონი, სანამ ფოტო არ ჩაიტვირთა */
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.pic:hover img{transform:scale(1.06)}  /* მაუსის მიტანისას ფოტო ოდნავ იზრდება */
+.hero-pic{height:clamp(300px,55vw,620px)}
+
+/* ===== 5. HERO ტექსტი ===== */
+.hero{padding:72px 0 56px}
+.hero-title{font-size:clamp(52px,10vw,132px);letter-spacing:-.02em;max-width:11ch}
+.hero-row{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin:32px 0 48px}
+.hero-text{font-size:19px;color:var(--muted);max-width:46ch}
+.hero-btns{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+
+/* ===== 6. EXPERTISE ბარათები ===== */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);padding:40px;border-radius:4px;transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--clay);transform:translateY(-4px)}
+.icon{width:44px;height:44px;border-radius:50%;background:var(--clay);box-shadow:inset 0 0 0 10px var(--surface),inset 0 0 0 22px var(--clay)}
+.card p{color:var(--muted)}
+
+/* ===== 7. SERVICE (მწვანე ბლოკი) ===== */
+.service{background:var(--feat);color:#f1f3ef}
+.service-grid,.why{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.service-text h2{color:#fff}
+.service-text p{margin-bottom:28px;max-width:40ch}
+.service-pic{height:440px}
+
+/* ===== 8. WHY CHOOSE US ===== */
+.why{grid-template-columns:.9fr 1.1fr}   /* ფოტო ცოტა ვიწროა, ტექსტი ფართო */
+
+/* ფოტო (სიმაღლე ეკრანის სიგანეს ერგება) */
+.why-photo{position:relative}
+.why-pic{height:clamp(380px,48vw,600px)}
+.why-pic img{object-position:center top}   /* სახე ჩარჩოში რჩება */
+
+/* ბარათი ფოტოზე */
+.why-badge{
+  position:absolute;left:20px;bottom:20px;
+  background:var(--surface);color:var(--ink);
+  padding:16px 22px;border-left:4px solid var(--clay);border-radius:4px;
+  box-shadow:0 10px 30px rgba(0,0,0,.18);
+}
+.why-badge b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1}
+.why-badge span{font-size:14px;color:var(--muted)}
+
+/* უპირატესობების სია */
+.why-list{list-style:none;margin-bottom:32px}
+.why-list li{display:flex;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.why-list li:last-child{border-bottom:1px solid var(--line)}
+.why-list h3{font-size:24px;margin:0 0 4px}
+.why-list p{color:var(--muted);font-size:15px}
+
+/* მწვანე წრე ტკიპით (ტკიპი CSS-ითაა დახატული) */
+.check{flex:none;width:28px;height:28px;margin-top:4px;border-radius:50%;background:var(--btn);position:relative}
+.check::after{
+  content:"";position:absolute;left:10px;top:6px;
+  width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+
+/* ===== 9. FOOTER ===== */
+.footer{background:var(--dark-band);color:#eceeea;text-align:center;padding:30px 24px;font-size:14px}
+
+/* ===== 10. სხვა გვერდების სტილები (about, contact, login) ===== */
+.page-content{max-width:1100px;margin:auto;padding:70px 24px}
+.page-content h1{font-size:clamp(36px,6vw,56px);margin-bottom:20px}
+.page-content p{margin-bottom:20px}
+.form-container{max-width:600px;margin:60px auto;padding:35px;background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.form-container h1{margin-bottom:25px}
+.form-container input,.form-container textarea{width:100%;padding:14px;margin:10px 0;border:1px solid var(--line);border-radius:2px;font:inherit;background:var(--paper);color:var(--ink)}
+.form-container textarea{min-height:130px;resize:vertical}
+.form-container button{border:none;cursor:pointer;font:inherit;margin-top:12px}
+
+/* ===== 11. ტელეფონის ზომები ===== */
+@media(max-width:860px){
+  section{padding:56px 0}
+  .hero-row,.grid,.service-grid,.why{grid-template-columns:1fr}
+  .hero-btns{justify-content:flex-start}
+  .service-pic{height:320px}
+  .why-pic{height:420px}
+}
+
+/* ანიმაციები გამორთულია იმ ადამიანებისთვის, ვისაც ეს სისტემაში აქვს გამორთული */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important}
+}

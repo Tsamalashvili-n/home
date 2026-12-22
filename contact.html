@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | A. Reynolds Home Design</title>
+  <meta name="description" content="Get in touch with A. Reynolds Home Design for interior projects, consultations, and inquiries.">
+  <meta name="keywords" content="contact A. Reynolds, home interior design inquiry, studio contact">
+  <meta name="author" content="A. Reynolds">
+  <meta property="og:title" content="Contact | A. Reynolds Home Design">
+  <meta property="og:description" content="Start a conversation about your home or interior design project.">
+  <meta property="og:type" content="website">
+
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="contact.css">
+  <script src="contact.js" defer></script>
+</head>
+
+<body>
+
+<header class="header has-menu" id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">A. Reynolds</a>
+
+    <nav id="menu">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="abaut.html">About</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li class="nav-signin"><a href="login.html">Sign In</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <a href="login.html" class="btn-contact">Sign In</a>
+      <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- შესავალი -->
+  <section class="intro-center">
+    <div class="wrap">
+      <div class="intro-head">
+        <span class="kicker">Contact Studio</span>
+        <h1>Let’s shape a <em>calmer</em> space</h1>
+        <p>
+          Share a few details about your space, timeline, or question — we’ll respond with clear, thoughtful next steps.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ფორმა და საკონტაქტო ინფორმაცია -->
+  <section class="contact-split">
+    <div class="wrap contact-grid">
+      <div class="contact-left">
+        <span class="kicker">Inquiry</span>
+        <h2>Tell us about your project</h2>
+
+        <form class="contact-form" action="#" method="POST">
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="service">Service Type</label>
+            <select id="service" name="service">
+              <option value="Full Home Design">Full Home Design</option>
+              <option value="Single Room Refresh">Single Room Refresh</option>
+              <option value="Lighting & Palette Consultation">Lighting &amp; Palette Consultation</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Project Notes</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us about your space, location, and goals..." required></textarea>
+          </div>
+
+          <button type="submit" class="call-btn">Send Inquiry</button>
+        </form>
+      </div>
+
+      <aside class="contact-right">
+        <span class="kicker">Studio Details</span>
+        <ul class="values-list">
+          <li>
+            <span>01</span>
+            <div>
+              <strong>Email</strong>
+              <p><a href="mailto:studio@areynolds.design">studio@areynolds.design</a></p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <strong>Studio Location</strong>
+              <p>Tbilisi, Georgia &amp; Remote Consultations</p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <strong>Response Time</strong>
+              <p>Monday – Friday, within 1–2 business days.</p>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>2026 A. Reynolds | Home Design</p>
+  <p>Creating beautiful spaces for better living.</p>
+</footer>
+
+</body>
+</html>

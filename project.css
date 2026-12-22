@@ -1,0 +1,327 @@
+/* ==================================================
+   1. ფერები და შრიფტები (აქ შეგიძლიათ ფერების შეცვლა)
+   ================================================== */
+
+/* ღია რეჟიმი */
+:root {
+  --paper:  #F6F5F2;   /* გვერდის ფონი */
+  --surface:#FFFFFF;   /* თეთრი ბლოკების ფონი */
+  --ink:    #1D2326;   /* ტექსტის ფერი */
+  --muted:  #4a5358;   /* ნაცრისფერი ტექსტი */
+  --line:   #CFD3CF;   /* ხაზები */
+  --clay:   #B5835A;   /* აქცენტის ფერი (ყავისფერი) */
+  --mist:   #DDE3DF;   /* Before/After ფონი */
+  --header-bg: rgba(246,245,242,.92);
+  --band:   #1D2326;   /* შეფასებების ფონი */
+  --btn:    #34493F;   /* ღილაკის ფერი */
+  --btn-hover: #1D2326;
+  --feat:   #34493F;   /* მთავარი პროექტის ფონი */
+
+  --serif: 'Instrument Serif', Georgia, serif;     /* სათაურების შრიფტი */
+  --sans:  'Hanken Grotesk', system-ui, sans-serif; /* ტექსტის შრიფტი */
+  color-scheme: light;
+}
+
+/* მუქი რეჟიმი: იცვლება მხოლოდ ფერები */
+:root[data-theme="dark"] {
+  --paper:  #12171A;
+  --surface:#181F22;
+  --ink:    #E9ECE8;
+  --muted:  #A3ADAA;
+  --line:   #2F383B;
+  --mist:   #1B2326;
+  --header-bg: rgba(18,23,26,.92);
+  --band:   #0A0D0E;
+  --btn:    #4B6A5B;
+  --btn-hover: #5E8270;
+  --feat:   #22332B;
+  color-scheme: dark;
+}
+
+
+/* ==================================================
+   2. საერთო სტილები
+   ================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+a   { color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* სიგანის შემზღუდველი კონტეინერი */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+section { padding: 88px 0; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.05; }
+h2 { font-size: clamp(34px, 5vw, 54px); margin-bottom: 16px; }
+h3 { font-size: 28px; }
+
+.lead { max-width: 56ch; font-size: 18px; color: var(--muted); }
+
+/* ღილაკები */
+.btn {
+  display: inline-block;
+  background: var(--btn);
+  color: #fff;
+  text-decoration: none;
+  padding: 11px 22px;
+  border-radius: 2px;
+  font-weight: 500;
+  font-size: 15px;
+  border: 0;
+  cursor: pointer;
+}
+.btn:hover { background: var(--btn-hover); }
+
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--paper); }
+
+
+/* ==================================================
+   3. ჰედერი და მენიუ
+   ================================================== */
+header {
+  position: sticky;          /* სქროლისას ზემოთ რჩება */
+  top: 0;
+  z-index: 20;
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar { display: flex; align-items: center; gap: 16px; height: 68px; }
+
+.logo { font-family: var(--serif); font-size: 26px; text-decoration: none; margin-right: auto; }
+
+/* მენიუს ბმულები (კომპიუტერზე ერთ ხაზზე) */
+nav ul { display: flex; gap: 28px; list-style: none; }
+nav a  { text-decoration: none; font-size: 15px; padding: 6px 0; border-bottom: 2px solid transparent; }
+nav a:hover,
+nav a[aria-current] { border-color: var(--clay); }
+
+.nav-signin { display: none; }   /* კომპიუტერზე დამალულია */
+
+.actions { display: flex; align-items: center; gap: 10px; }
+
+/* მრგვალი ღილაკები (dark mode და burger) */
+.icon-btn {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  cursor: pointer;
+}
+.icon-btn:hover { border-color: var(--ink); }
+.icon-btn svg { width: 20px; height: 20px; }
+
+/* Burger ღილაკი: კომპიუტერზე არ ჩანს */
+.burger { display: none; }
+
+/* burger-ის სამი ხაზი */
+.burger span,
+.burger span::before,
+.burger span::after {
+  display: block;
+  width: 20px; height: 2px;
+  background: currentColor;
+  position: relative;
+  transition: transform .2s, background .2s;
+}
+.burger span::before,
+.burger span::after { content: ""; position: absolute; left: 0; }
+.burger span::before { top: -6px; }
+.burger span::after  { top: 6px; }
+
+/* მენიუ რომ ღიაა, ხაზები იქცევა X-ად */
+header.open .burger span          { background: transparent; }
+header.open .burger span::before  { top: 0; transform: rotate(45deg); }
+header.open .burger span::after   { top: 0; transform: rotate(-45deg); }
+
+/* ტელეფონზე (760px-მდე): ჩანს burger, მენიუ იხსნება ქვემოთ */
+@media (max-width: 760px) {
+  .burger   { display: grid; }
+  .btn.sign { display: none; }
+  .nav-signin { display: block; }
+
+  nav {
+    display: none;                  /* ჩვეულებრივ დამალულია */
+    position: absolute;
+    top: 68px; left: 0; right: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 24px 20px;
+  }
+  header.open nav { display: block; }   /* burger-ზე დაჭერისას ჩანს */
+
+  nav ul { flex-direction: column; gap: 0; }
+  nav li a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+}
+
+
+/* ==================================================
+   4. ფოტოს ჩარჩო
+   ================================================== */
+/* ფოტოს უკან ფერადი ფონია: ჩანს, თუ ფოტო ჯერ არ ატვირთულა */
+.ph {
+  position: relative;
+  width: 100%; height: 100%;
+  min-height: 200px;
+  background: linear-gradient(135deg, var(--c1, #8da396), var(--c2, #34493F));
+}
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.ph.a { --c1:#c9b49a; --c2:#7a5b3f; }
+.ph.b { --c1:#b5c4bd; --c2:#34493F; }
+.ph.c { --c1:#d8d2c6; --c2:#8a8f8a; }
+.ph.d { --c1:#9fb0b8; --c2:#3d4f5a; }
+.ph.e { --c1:#e0c9b4; --c2:#a46f4c; }
+.ph.f { --c1:#a9b8a0; --c2:#556b4f; }
+
+
+/* ==================================================
+   5. მთავარი სათაური (hero)
+   ================================================== */
+.hero { padding: 72px 0 56px; }
+.hero h1 { font-size: clamp(56px, 11vw, 150px); letter-spacing: -.02em; max-width: 12ch; }
+
+.hero-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; margin-top: 32px; }
+
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--ink); }
+.facts div  { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.facts b    { font-family: var(--serif); font-weight: 400; font-size: 30px; display: block; line-height: 1.1; }
+.facts span { font-size: 14px; color: var(--muted); }
+
+@media (max-width: 800px) { .hero-row { grid-template-columns: 1fr; } }
+
+
+/* ==================================================
+   6. მთავარი პროექტი (მწვანე ბლოკი)
+   ================================================== */
+.featured { background: var(--feat); color: #f1f3ef; padding: 0; }
+.feat-grid { display: grid; grid-template-columns: 1.1fr 1fr; }
+.feat-img  { min-height: 520px; }
+.feat-txt  { padding: 72px 56px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.feat-txt h2 { color: #fff; margin: 0; }
+
+.meta { display: grid; grid-template-columns: repeat(3, auto); gap: 24px; justify-content: start;
+        border-top: 1px solid rgba(255,255,255,.3); padding-top: 18px; font-size: 14px; }
+.meta b { display: block; font-weight: 500; color: #fff; }
+
+.featured .btn { background: var(--clay); align-self: flex-start; }
+
+@media (max-width: 860px) {
+  .feat-grid { grid-template-columns: 1fr; }
+  .feat-txt  { padding: 48px 24px; }
+  .feat-img  { min-height: 320px; }
+}
+
+
+/* ==================================================
+   7. პროექტების გალერეა და ფილტრი (JS-ის გარეშე)
+   ================================================== */
+/* radio ღილაკები ფარულია, ვხედავთ მხოლოდ label-ებს */
+.gal input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 36px; }
+.filters label { font-size: 15px; border: 1px solid var(--line); padding: 8px 18px; border-radius: 40px; cursor: pointer; }
+.filters label:hover { border-color: var(--ink); }
+
+/* არჩეული ფილტრის ღილაკი ბნელდება */
+.gal:has(#f-all:checked)      label[for="f-all"],
+.gal:has(#f-kitchen:checked)  label[for="f-kitchen"],
+.gal:has(#f-living:checked)   label[for="f-living"],
+.gal:has(#f-bedroom:checked)  label[for="f-bedroom"],
+.gal:has(#f-bathroom:checked) label[for="f-bathroom"] {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+
+/* არჩეულის გარდა დანარჩენი ბარათები იმალება */
+.gal:has(#f-kitchen:checked)  .card:not([data-room="kitchen"]),
+.gal:has(#f-living:checked)   .card:not([data-room="living"]),
+.gal:has(#f-bedroom:checked)  .card:not([data-room="bedroom"]),
+.gal:has(#f-bathroom:checked) .card:not([data-room="bathroom"]) { display: none; }
+
+/* ბარათების ბადე: 12 სვეტი. .card = 4 სვეტი, .wide = 8 სვეტი */
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; }
+.card { grid-column: span 4; display: flex; flex-direction: column; gap: 12px; }
+.card.wide { grid-column: span 8; }
+.card .pic { height: 300px; overflow: hidden; }
+.card h3 { font-size: 26px; }
+.card p  { font-size: 14px; color: var(--muted); }
+
+@media (max-width: 900px) { .card, .card.wide { grid-column: span 6; } }
+@media (max-width: 600px) { .card, .card.wide { grid-column: span 12; } }
+
+
+/* ==================================================
+   8. Before / After
+   ================================================== */
+.ba-wrap { background: var(--mist); }
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 32px; }
+.ba figure { position: relative; height: 420px; }
+.ba figcaption { position: absolute; top: 14px; left: 14px; background: #1D2326; color: #fff; font-size: 13px; padding: 4px 12px; }
+.ba .ph { min-height: 0; }
+
+@media (max-width: 700px) { .ba { grid-template-columns: 1fr; } .ba figure { height: 300px; } }
+
+
+/* ==================================================
+   9. პროცესი (ციფრები 1-5 ავტომატურად ინომრება)
+   ================================================== */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 40px; counter-reset: s; }
+.steps li { counter-increment: s; padding: 20px 20px 0 0; border-top: 2px solid var(--ink); }
+.steps li::before { content: counter(s); font-family: var(--serif); font-size: 40px; color: var(--clay); display: block; line-height: 1; }
+.steps h3 { font-size: 24px; margin: 8px 0; }
+.steps p  { font-size: 14px; color: var(--muted); }
+
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; gap: 28px; } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+
+/* ==================================================
+   10. ფერების პალიტრები
+   ================================================== */
+.surface { background: var(--surface); }
+.pal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; }
+.pal h3 { font-size: 24px; margin-bottom: 10px; }
+.sw { display: flex; height: 96px; }
+.sw i { flex: 1; }
+.pal p { font-size: 14px; color: var(--muted); margin-top: 10px; }
+
+@media (max-width: 800px) { .pal-grid { grid-template-columns: 1fr; } }
+
+
+/* ==================================================
+   11. კლიენტების შეფასებები
+   ================================================== */
+.quotes { background: var(--band); color: #eceeea; }
+.quotes h2 { color: #fff; }
+.q-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 36px; }
+
+blockquote { font-family: var(--serif); font-size: 24px; line-height: 1.25; border-left: 2px solid var(--clay); padding-left: 20px; }
+blockquote cite { display: block; font-family: var(--sans); font-style: normal; font-size: 14px; color: #a9b0ac; margin-top: 14px; }
+
+@media (max-width: 860px) { .q-grid { grid-template-columns: 1fr; } }
+
+
+/* ==================================================
+   12. ბოლო ბლოკი და ფუტერი
+   ================================================== */
+.cta { text-align: center; }
+.cta h2 { max-width: 16ch; margin: 0 auto 20px; }
+.cta .lead { margin: 0 auto 28px; }
+.cta .btn + .btn { margin-left: 10px; }
+
+.foot { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted);
+        display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }

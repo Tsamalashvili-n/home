@@ -1,0 +1,260 @@
+.login-section {
+  padding: 64px 0 96px;
+}
+
+.login-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 48px;
+  align-items: stretch;
+}
+
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clay);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.login-card h1 {
+  font-size: clamp(38px, 4.5vw, 56px);
+  margin-bottom: 10px;
+}
+
+.login-sub {
+  color: var(--muted);
+  margin-bottom: 28px;
+  font-size: 16px;
+}
+
+.field-group {
+  margin-bottom: 18px;
+}
+
+.field-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 7px;
+  color: var(--ink);
+}
+
+.field-group input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font: inherit;
+  font-size: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  transition: border-color .25s, background .25s;
+}
+
+.field-group input:focus {
+  outline: none;
+  border-color: var(--clay);
+}
+
+.field-group input:focus-visible {
+  outline: 3px solid var(--clay);
+  outline-offset: 2px;
+}
+
+.password-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-row input {
+  padding-right: 46px;
+}
+
+.toggle-pass {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.toggle-pass:hover {
+  color: var(--ink);
+}
+
+.login-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0 24px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.remember-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--btn);
+  cursor: pointer;
+}
+
+.forgot-link {
+  color: var(--ink);
+  border-bottom: 1px solid var(--clay);
+  padding-bottom: 2px;
+  transition: color .25s, border-color .25s;
+}
+
+.forgot-link:hover {
+  color: var(--clay);
+}
+
+.login-submit {
+  width: 100%;
+  padding: 13px 22px;
+  background: var(--btn);
+  color: #fff;
+  border: none;
+  border-radius: 2px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .3s;
+}
+
+.login-submit:hover {
+  background: var(--btn-hover);
+}
+
+.login-status {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 2px;
+  font-size: 14px;
+  display: none;
+  border-left: 3px solid var(--clay);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.login-status.show {
+  display: block;
+}
+
+.login-status.error {
+  border-left-color: #a64b3b;
+}
+
+.login-footer-note {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.login-footer-note a {
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+
+.login-footer-note a:hover {
+  border-color: var(--clay);
+}
+
+/* მარჯვენა ვიზუალური ბლოკი */
+.login-visual {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  min-height: 520px;
+  background: var(--feat);
+  display: flex;
+  align-items: flex-end;
+}
+
+.login-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  transition: transform 1s cubic-bezier(.2,.7,.2,1);
+}
+
+.login-visual:hover img {
+  transform: scale(1.04);
+}
+
+.login-visual-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 36px;
+  background: linear-gradient(to top, rgba(29, 35, 38, 0.92) 0%, rgba(29, 35, 38, 0.55) 65%, transparent 100%);
+  color: #f1f3ef;
+}
+
+.login-visual-overlay h2 {
+  color: #fff;
+  font-size: clamp(30px, 3.5vw, 42px);
+  margin-bottom: 10px;
+}
+
+.login-visual-overlay p {
+  color: rgba(241, 243, 239, 0.85);
+  font-size: 15px;
+  max-width: 40ch;
+}
+
+/* რესპონსივი */
+@media (max-width: 860px) {
+  .login-section {
+    padding: 40px 0 64px;
+  }
+  .login-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .login-card {
+    padding: 32px 24px;
+  }
+  .login-visual {
+    min-height: 320px;
+  }
+}

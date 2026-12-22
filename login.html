@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | A. Reynolds — Home Design</title>
+  <meta name="description" content="Sign in to your A. Reynolds client portal to manage interior design projects, consultations, and moodboards.">
+  <meta name="author" content="A. Reynolds">
+
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <script src="index.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+<header class="header has-menu" id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">A. Reynolds</a>
+
+    <nav id="menu">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="abaut.html">About</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="service.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="nav-signin"><a href="login.html" class="active">Sign In</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <a href="login.html" class="btn-contact">Sign In</a>
+      <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="login-section">
+    <div class="wrap">
+      <div class="login-layout">
+
+        <div class="login-card">
+          <div class="login-eyebrow">Client Portal</div>
+          <h1>Welcome Back</h1>
+          <p class="login-sub">Sign in to review floor plans, material palettes, and ongoing design milestones.</p>
+
+          <form id="login-form" novalidate>
+            <div class="field-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="name@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="password">Password</label>
+              <div class="password-row">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                >
+                <button type="button" class="toggle-pass" id="toggle-password" aria-label="Show or hide password">
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <div class="login-meta">
+              <label class="remember-label">
+                <input type="checkbox" id="remember" name="remember">
+                <span>Keep me signed in</span>
+              </label>
+              <a href="contact.html" class="forgot-link">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="login-submit">Sign In</button>
+
+            <div class="login-status" id="login-status" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="login-footer-note">
+            <span>New to A. Reynolds?</span>
+            <a href="contact.html">Request a consultation</a>
+          </div>
+        </div>
+
+        <aside class="login-visual" aria-label="Interior showcase">
+          <img
+            src="https://static.wixstatic.com/media/84770f_55ff62fce86340a592d0cf064d6f5999~mv2.jpg/v1/fill/w_591,h_594,fp_0.50_0.50,q_80,usm_0.66_1.00_0.01,enc_auto/11062b_14f5f5981fda4ae58b2933990971f37b~mv2.jpg"
+            alt="Warm contemporary living space designed by A. Reynolds"
+            loading="lazy"
+          >
+          <div class="login-visual-overlay">
+            <h2>Thoughtful Spaces, Tailored to You</h2>
+            <p>Access curated finishes, project timelines, and direct studio updates in one calm space.</p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>2026 A. Reynolds | Home Design</p>
+  <p>Creating beautiful spaces for better living.</p>
+</footer>
+
+<script>
+  (function () {
+    const form = document.getElementById("login-form");
+    const emailInput = document.getElementById("email");
+    const passInput = document.getElementById("password");
+    const toggleBtn = document.getElementById("toggle-password");
+    const statusBox = document.getElementById("login-status");
+
+    toggleBtn.addEventListener("click", function () {
+      const isHidden = passInput.type === "password";
+      passInput.type = isHidden ? "text" : "password";
+      toggleBtn.textContent = isHidden ? "Hide" : "Show";
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      const password = passInput.value;
+
+      statusBox.classList.remove("error");
+
+      if (!email || !email.includes("@")) {
+        statusBox.textContent = "Please enter a valid email address.";
+        statusBox.classList.add("show", "error");
+        emailInput.focus();
+        return;
+      }
+
+      if (password.length < 6) {
+        statusBox.textContent = "Please enter your password (at least 6 characters).";
+        statusBox.classList.add("show", "error");
+        passInput.focus();
+        return;
+      }
+
+      statusBox.textContent = "Signed in as " + email + ". Redirecting to your studio dashboard...";
+      statusBox.classList.add("show");
+    });
+  })();
+</script>
+
+</body>
+</html>

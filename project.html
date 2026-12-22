@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | A. Reynolds | Home Design</title>
+
+  <!-- შრიფტები -->
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+
+  <!-- JS და CSS ფაილები -->
+  <script src="project.js"></script>
+  <link rel="stylesheet" href="project.css">
+</head>
+
+<body>
+
+  <!-- ========== ჰედერი (მენიუ) ========== -->
+  <header id="site-header">
+    <div class="wrap bar">
+
+      <a class="logo" href="index.html">A. Reynolds</a>
+
+      <!-- მენიუს ბმულები -->
+      <nav id="menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="abaut.html">About</a></li>
+          <li><a href="project.html" aria-current="page">Projects</a></li>
+          <li><a href="service.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <!-- ეს ჩანს მხოლოდ ტელეფონზე -->
+          <li class="nav-signin"><a href="login.html">Sign In</a></li>
+        </ul>
+      </nav>
+
+      <div class="actions">
+        <!-- Dark mode ღილაკი -->
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Dark mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <!-- Sign In ღილაკი (კომპიუტერზე) -->
+        <a class="btn sign" href="login.html">Sign In</a>
+
+        <!-- Burger ღილაკი (მხოლოდ ტელეფონზე) -->
+        <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu"><span></span></button>
+      </div>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ========== 1. მთავარი სათაური ========== -->
+    <section class="hero">
+      <div class="wrap">
+        <h1>Rooms we have finished</h1>
+
+        <div class="hero-row">
+          <p class="lead">
+            Kitchens, living rooms, bedrooms and bathrooms.
+            Each project started with how the family lives, not with a catalogue.
+          </p>
+
+          <!-- ციფრები -->
+          <div class="facts">
+            <div><b>40+</b><span>homes designed</span></div>
+            <div><b>8 years</b><span>of practice</span></div>
+            <div><b>4</b><span>room types</span></div>
+            <div><b>100%</b><span>custom layouts</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== 2. მთავარი პროექტი ========== -->
+    <section class="featured">
+      <div class="feat-grid">
+
+        <!-- ფოტო -->
+        <div class="feat-img">
+          <div class="ph a">
+            <img src="https://i.pinimg.com/1200x/e5/7e/21/e57e21e1671e0bab112e22b27997f782.jpg" alt="Warm oak kitchen">
+          </div>
+        </div>
+
+        <!-- ტექსტი -->
+        <div class="feat-txt">
+          <p>Featured project</p>
+          <h2>Warm Oak Kitchen</h2>
+          <p>
+            A closed, dark kitchen became the open centre of the house.
+            We moved one wall, added an island for homework and dinner,
+            and used oak and matte stone.
+          </p>
+
+          <div class="meta">
+            <div><b>Room</b>Kitchen</div>
+            <div><b>Size</b>24 m²</div>
+            <div><b>Duration</b>10 weeks</div>
+          </div>
+
+          <a class="btn" href="contact.html">Ask about a similar kitchen</a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========== 3. ყველა პროექტი (ფილტრით) ========== -->
+    <section>
+      <div class="wrap gal">
+        <h2>All projects</h2>
+        <p class="lead">Filter by room to see what is closest to your own space.</p>
+
+        <!-- ფილტრის ღილაკები: radio-ები ფარულია, label-ები ჩანს -->
+        <input type="radio" name="room" id="f-all" checked>
+        <input type="radio" name="room" id="f-kitchen">
+        <input type="radio" name="room" id="f-living">
+        <input type="radio" name="room" id="f-bedroom">
+        <input type="radio" name="room" id="f-bathroom">
+
+        <div class="filters">
+          <label for="f-all">All</label>
+          <label for="f-kitchen">Kitchens</label>
+          <label for="f-living">Living rooms</label>
+          <label for="f-bedroom">Bedrooms</label>
+          <label for="f-bathroom">Bathrooms</label>
+        </div>
+
+        <!-- პროექტების ბარათები. data-room ეუბნება ფილტრს, რა ტიპისაა -->
+        <div class="grid">
+
+          <article class="card wide" data-room="living">
+            <div class="pic">
+              <div class="ph c">
+                <img src="https://i.pinimg.com/1200x/30/a7/f5/30a7f5bf2cd864662ca7f482d984e1a1.jpg" alt="Light living room">
+              </div>
+            </div>
+            <h3>Light Living Room</h3>
+            <p>Living room · 32 m² · Linen, ash wood, one bold sofa</p>
+          </article>
+
+          <article class="card" data-room="bedroom">
+            <div class="pic"><div class="ph d"><img src="https://i.pinimg.com/736x/0b/7c/b2/0b7cb2e6a51c940ae9ddc16b1ebfa351.jpg" alt="Quiet bedroom"></div></div>
+            <h3>Quiet Bedroom</h3>
+            <p>Bedroom · 18 m² · Blue-grey walls, built-in storage</p>
+          </article>
+
+          <article class="card" data-room="bathroom">
+            <div class="pic"><div class="ph b"><img src="https://i.pinimg.com/1200x/cc/5f/4f/cc5f4f9c2b1dded525b03f85c00de01a.jpg" alt="Stone bathroom"></div></div>
+            <h3>Stone Bathroom</h3>
+            <p>Bathroom · 7 m² · Walk-in shower, warm lighting</p>
+          </article>
+
+          <article class="card" data-room="kitchen">
+            <div class="pic"><div class="ph e"><img src="https://i.pinimg.com/1200x/92/44/f0/9244f04e864ef131ce8de709eef9aa6f.jpg" alt="Compact city kitchen"></div></div>
+            <h3>Compact City Kitchen</h3>
+            <p>Kitchen · 11 m² · Full-height cabinets, no wasted corners</p>
+          </article>
+
+          <article class="card wide" data-room="living">
+            <div class="pic"><div class="ph f"><img src="https://i.pinimg.com/1200x/0f/8b/b2/0f8bb2f89e9e12d88dc2d16327e55ab2.jpg" alt="Garden-side lounge"></div></div>
+            <h3>Garden-Side Lounge</h3>
+            <p>Living room · 28 m² · Green palette, open to the terrace</p>
+          </article>
+
+          <article class="card" data-room="bedroom">
+            <div class="pic"><div class="ph a"><img src="https://i.pinimg.com/736x/50/98/26/509826a5cbd5933a66daddaf914e3688.jpg" alt="Guest suite"></div></div>
+            <h3>Guest Suite</h3>
+            <p>Bedroom · 15 m² · Small footprint, hotel-level comfort</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== 4. Before / After ========== -->
+    <section class="ba-wrap">
+      <div class="wrap">
+        <h2>Before and after</h2>
+        <p class="lead">The same room, from the same angle, at the start and at handover.</p>
+
+        <div class="ba">
+          <figure>
+            <div class="ph c"><img src="https://i.pinimg.com/736x/ad/5b/4a/ad5b4a213682d383719f62a83b1877b7.jpg" alt="Before"></div>
+            <figcaption>Before</figcaption>
+          </figure>
+          <figure>
+            <div class="ph e"><img src="https://i.pinimg.com/736x/c9/99/21/c99921dc536f6ee3aa573c5f48c578ef.jpg" alt="After"></div>
+            <figcaption>After</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== 5. პროცესი (5 ეტაპი) ========== -->
+    <section>
+      <div class="wrap">
+        <h2>How a project runs</h2>
+        <p class="lead">Five steps, and you know what happens next at every one.</p>
+
+        <ol class="steps">
+          <li><h3>Consultation</h3><p>We visit, measure and listen to how you use each room.</p></li>
+          <li><h3>Concept</h3><p>Mood boards, colour and material options, a first layout.</p></li>
+          <li><h3>Design</h3><p>Final plans, 3D views and a fixed budget.</p></li>
+          <li><h3>Build</h3><p>We coordinate builders and suppliers and visit the site weekly.</p></li>
+          <li><h3>Handover</h3><p>Styling, a final walkthrough and a care guide.</p></li>
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ========== 6. ფერების პალიტრები ========== -->
+    <section class="surface">
+      <div class="wrap">
+        <h2>Palettes we return to</h2>
+        <p class="lead">Three colour directions that work in most homes.</p>
+
+        <div class="pal-grid">
+
+          <div class="pal">
+            <h3>Forest and oak</h3>
+            <div class="sw">
+              <i style="background:#34493F"></i>
+              <i style="background:#8da396"></i>
+              <i style="background:#C9B49A"></i>
+              <i style="background:#F6F5F2"></i>
+            </div>
+            <p>Oak, moss paint, brushed brass. Calm and natural.</p>
+          </div>
+
+          <div class="pal">
+            <h3>Stone and linen</h3>
+            <div class="sw">
+              <i style="background:#8A8F8A"></i>
+              <i style="background:#D8D2C6"></i>
+              <i style="background:#EFEBE3"></i>
+              <i style="background:#2B2F31"></i>
+            </div>
+            <p>Honed stone, linen, black steel. Bright and quiet.</p>
+          </div>
+
+          <div class="pal">
+            <h3>Dusk blue and clay</h3>
+            <div class="sw">
+              <i style="background:#3D4F5A"></i>
+              <i style="background:#9FB0B8"></i>
+              <i style="background:#B5835A"></i>
+              <i style="background:#E0C9B4"></i>
+            </div>
+            <p>Blue-grey walls, clay textiles. Cosy in the evening.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== 7. კლიენტების შეფასებები ========== -->
+    <section class="quotes">
+      <div class="wrap">
+        <h2>What clients say</h2>
+
+        <div class="q-grid">
+          <blockquote>We stopped avoiding the kitchen. Now everyone ends up in it.<cite>Nino &amp; Giorgi, kitchen project</cite></blockquote>
+          <blockquote>Every decision was explained, and the budget never moved.<cite>David, living room project</cite></blockquote>
+          <blockquote>Small bathroom, big difference. It feels twice the size.<cite>Mariam, bathroom project</cite></blockquote>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== 8. ბოლო ბლოკი (დაკავშირება) ========== -->
+    <section class="cta">
+      <div class="wrap">
+        <h2>Have a room in mind?</h2>
+        <p class="lead">Tell us which room and roughly how big. We will reply within two working days.</p>
+        <a class="btn" href="contact.html">Contact us</a>
+        <a class="btn ghost" href="service.html">See services</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== ფუტერი ========== -->
+  <div class="wrap">
+    <div class="foot">
+      <span>2026 A. Reynolds | Home Design</span>
+      <span>Creating beautiful spaces for better living.</span>
+    </div>
+  </div>
+
+</body>
+</html>
